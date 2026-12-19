@@ -39,3 +39,5 @@ void TIM2_IRQHandler(){
         timer2_flag = true; //set timer2_flag to true
     }
 }
+
+volatile uint32_t timer2_count = 0;

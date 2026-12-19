@@ -7,7 +7,7 @@ int main() {
     GPIOA_MODER |= (1<<10); //set PA5 as output
     
     GPIOC_MODER &= ~(3U<<26); //set PA13 as input
-    GPIOC_MODER |= (0<<26); //set PA13 as input
+    
 
     while (1) {
         bottonclickLED();  
