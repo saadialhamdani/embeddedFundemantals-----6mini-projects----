@@ -39,4 +39,4 @@ void gpio_init();
 void TIM2_init();
 void NVIC_init();
 void TIM2_start();
-void TIM2_IRQHandler();
+extern "C" void TIM2_IRQHandler();
