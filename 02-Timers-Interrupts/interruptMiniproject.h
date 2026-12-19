@@ -1,3 +1,5 @@
+#pragma once
+
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -28,13 +30,13 @@
 #define NVIC_ISER0 (*(volatile uint32_t*)(NVIC_BASE + 0x00)) //this register enables the interrupt in the NVIC
 //functions and variables
 
-static inline void timer2_config();
+
 extern volatile bool timer2_flag;
-extern volatile uint32_t timer2_count;
+
 
 
 void clockset();
-void bottonclickLED();
+
 void gpio_init();
 void TIM2_init();
 void NVIC_init();

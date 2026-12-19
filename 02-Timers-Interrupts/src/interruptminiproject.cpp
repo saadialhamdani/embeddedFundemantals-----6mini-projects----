@@ -20,7 +20,7 @@ void TIM2_init(){
     TIM2_ARR = 500 - 1; //set auto-reload value to 500
    // setup interrupt 
    TIM2_EGR |= (1<<0); //generate an update event to load the prescaler value
-   TIM2_SR &~(1<<0); //clear update interrupt flag
+   TIM2_SR &= ~(1<<0); //clear update interrupt flag
    TIM2_DIER |= (1<<0); //enable update interrupt
 
 }
@@ -30,8 +30,6 @@ void NVIC_init(){
 
 }
 void TIM2_start(){
-    TIM2_EGR |= (1<<0); //generate an update event to load the prescaler value
-    TIM2_CR1 &= ~(1<<0); //enable timer
     TIM2_CR1 |= (1<<0); //enable timer
 }
 extern "C" void TIM2_IRQHandler(){
@@ -41,5 +39,5 @@ extern "C" void TIM2_IRQHandler(){
     }
 }
 
-volatile uint32_t timer2_count = 0;
+
 volatile bool timer2_flag = false;
