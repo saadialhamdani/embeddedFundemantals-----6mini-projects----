@@ -7,28 +7,28 @@ void clockset(){
 }
 
 
-
-
-void delay(volatile uint32_t count);
-{
-    
-    while(count--);
-}
-
-void gpio_setup(){
-    
+void gpio_init(){
     GPIOA_MODER &= ~(3U<<10); //clear bit 10 to ensure PA5 is output
     GPIOA_MODER |= (1<<10); //set PA5 as output
-    
     GPIOC_MODER &= ~(3U<<26); 
 
 
 }
-void TIM2_setup(){
+void TIM2_init(){
   //how do i setup a 16mhz timer ? 
     TIM2_CR1 |= (1<<0); //enable timer
     TIM2_PSC = 16000 - 1; //set prescaler to 16000
     TIM2_ARR = 1000 - 1; //set auto-reload value to 1000
+   // setup interrupt 
+    TIM2_DIER |= (1<<0); //enable update interrupt
+ 
+}
+void nvic_init(){
+    //enable TIM2 interrupt in NVIC
+    NVIC_ISER0 |= (1<<28); //enable TIM2 interrupt
 
 }
-void TIM2_IRQHandler();
+void tim2_start(){
+    TIM2_EGR |= (1<<0); //generate an update event to load the prescaler value
+    TIM2_CR1 |= (1<<0); //enable timer
+}

@@ -27,7 +27,7 @@ void bottonclickLED()
 
         GPIOA_ODR &= ~(1<<5); //turn off led
 
-        while (GPIOC_IDR & (1<<13)){} //wait for button release
+        while (GPIOC_IDR & (1<<13)){} 
         delay(100000); //debounce delay
         
     }

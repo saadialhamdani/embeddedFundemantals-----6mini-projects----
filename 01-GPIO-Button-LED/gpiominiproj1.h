@@ -1,8 +1,6 @@
 #include <stdint.h>
 
 
-#define lockoutTime 500
-
 #define RCC_BASE 0x40023800U
 #define RCC_AHB1ENR (*(volatile uint32_t*)(RCC_BASE + 0x30))
 

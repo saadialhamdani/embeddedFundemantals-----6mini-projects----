@@ -24,16 +24,18 @@
 #define TIM2_ARR (*(volatile uint32_t*)(TIM2_BASE + 0x2C)) // this register contains the auto-reload value of the timer
 #define TIM2_EGR (*(volatile uint32_t*)(TIM2_BASE + 0x14)) // this register contains the event generation register of the timer
 
+#define NVIC_BASE 0xE000E100U
+#define NVIC_ISER0 (*(volatile uint32_t*)(NVIC_BASE + 0x00)) //this register enables the interrupt in the NVIC
 //functions and variables
 
 static inline void timer2_config();
 volatile bool timer2_flag = false;
-volatile uint32_t = 0;
+volatile uint32_t timer2_count = 0;
 
 
 void clockset();
-void delay(volatile uint32_t count);
 void bottonclickLED();
-void gpio_setup();
-void TIM2_setup();
-void TIM2_IRQHandler();
+void gpio_init();
+void TIM2_init();
+void nvic_init();
+void tim2_start();
