@@ -29,13 +29,14 @@
 //functions and variables
 
 static inline void timer2_config();
-volatile bool timer2_flag = false;
-volatile uint32_t timer2_count = 0;
+extern volatile bool timer2_flag;
+extern volatile uint32_t timer2_count;
 
 
 void clockset();
 void bottonclickLED();
 void gpio_init();
 void TIM2_init();
-void nvic_init();
-void tim2_start();
+void NVIC_init();
+void TIM2_start();
+void TIM2_IRQHandler();

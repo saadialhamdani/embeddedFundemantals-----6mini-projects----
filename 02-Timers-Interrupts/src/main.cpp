@@ -2,10 +2,13 @@
 
 
 
+
 int main() {
     clockset();
-    timer2_config();
-    tim2_start();
+    gpio_init();
+    TIM2_init();
+    NVIC_init();
+    TIM2_start();
     while (1) {
         if (timer2_flag) {
             timer2_flag = false;
