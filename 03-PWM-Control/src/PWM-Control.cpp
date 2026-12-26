@@ -225,7 +225,7 @@ uint8_t pwm_measure_period_and_duty(uint32_t* frequency, uint32_t* duty_percent)
         return 0;
 
     *frequency = 1000000U / period;
-    *duty_percent = (high_time * 100U) / period;
+    *duty_perc ent = (high_time * 100U) / period;
 
     return 1;
 }
