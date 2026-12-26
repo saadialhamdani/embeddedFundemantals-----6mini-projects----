@@ -37,7 +37,7 @@ void timer2_pwm_init(uint32_t frequency, uint32_t duty_percent)
         duty_percent > 100U)
         return;
 
-    TIM2_ControlReg1 &= ~(1U << 0);
+    TIM2_ControlReg1 &= ~(1U << 0); 
     TIM2_CaptureCompareEnable &= ~(1U << 0);
 
     TIM2_Prescaler = 15U;
@@ -180,9 +180,7 @@ void input_capture_init(void)
     TIM3_ControlReg1 |= (1U << 0);
 }
 
-uint8_t pwm_measure_period_and_duty(
-    uint32_t* frequency,
-    uint32_t* duty_percent)
+uint8_t pwm_measure_period_and_duty(uint32_t* frequency, uint32_t* duty_percent)
 {
     if (frequency == nullptr || duty_percent == nullptr)
         return 0;

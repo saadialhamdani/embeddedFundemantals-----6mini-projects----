@@ -8,7 +8,7 @@ int main() {
     uint32_t duty_cycle = 0;
 
     gpio_pwm_clock_init();  
-    timer2_pwm_init(2,50);
+    timer2_pwm_init(100,50);
     pwm_start();
     input_capture_init();
     while(1){
